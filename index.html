@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reserva Direta | Hotel</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hotel-header">
+        <p>Hotel Luar Atlântico</p>
+      </header>
+
+      <section class="booking-panel" aria-labelledby="booking-title">
+        <div class="intro">
+          <p class="eyebrow">Reserva direta</p>
+          <h1 id="booking-title">Escolha seu quarto e confirme sua estadia</h1>
+          <p>
+            Consulte disponibilidade em tempo real por categoria, confira o valor total e envie
+            seus dados para finalizar a reserva sem atendimento manual.
+          </p>
+        </div>
+
+        <form id="search-form" class="search-form">
+          <label>
+            Check-in
+            <input id="checkin" name="checkin" type="text" readonly required />
+          </label>
+
+          <label>
+            Check-out
+            <input id="checkout" name="checkout" type="text" readonly required />
+          </label>
+
+          <label>
+            Hóspedes
+            <input id="guests" name="guests" type="number" min="1" max="6" value="2" required />
+          </label>
+
+          <button type="submit">Buscar quartos</button>
+        </form>
+
+        <p id="search-message" class="message" role="status"></p>
+      </section>
+
+      <section class="results-layout" aria-live="polite">
+        <div class="room-results">
+          <div class="section-heading">
+            <p class="eyebrow">Disponíveis</p>
+            <h2>Categorias encontradas</h2>
+          </div>
+          <div id="room-list" class="room-list"></div>
+        </div>
+
+        <aside class="summary-panel" aria-labelledby="summary-title">
+          <div class="section-heading">
+            <p class="eyebrow">Resumo</p>
+            <h2 id="summary-title">Sua reserva</h2>
+          </div>
+
+          <div id="empty-summary" class="empty-state">
+            Selecione datas e uma categoria para ver o resumo da reserva.
+          </div>
+
+          <div id="booking-summary" class="booking-summary hidden">
+            <dl>
+              <div>
+                <dt>Categoria</dt>
+                <dd id="summary-category">-</dd>
+              </div>
+              <div>
+                <dt>Período</dt>
+                <dd id="summary-dates">-</dd>
+              </div>
+              <div>
+                <dt>Hóspedes</dt>
+                <dd id="summary-guests">-</dd>
+              </div>
+              <div>
+                <dt>Diárias</dt>
+                <dd id="summary-nights">-</dd>
+              </div>
+              <div class="total-row">
+                <dt>Total</dt>
+                <dd id="summary-total">-</dd>
+              </div>
+            </dl>
+
+            <form id="guest-form" class="guest-form">
+              <label>
+                Nome completo
+                <input id="guest-name" name="guestName" type="text" autocomplete="name" required />
+              </label>
+
+              <label>
+                Telefone
+                <input id="guest-phone" name="guestPhone" type="tel" autocomplete="tel" required />
+              </label>
+
+              <label>
+                CPF ou CNPJ
+                <input id="guest-document" name="guestDocument" type="text" required />
+              </label>
+
+              <label>
+                Observações ou pedidos especiais
+                <textarea id="guest-notes" name="guestNotes" rows="4"></textarea>
+              </label>
+
+              <button type="submit">Gerar reserva e pagamento</button>
+            </form>
+          </div>
+        </aside>
+      </section>
+
+      <section id="confirmation" class="confirmation hidden" tabindex="-1" aria-live="assertive">
+        <h2>Reserva criada</h2>
+        <p id="confirmation-text"></p>
+      </section>
+    </main>
+
+    <div id="photo-modal" class="photo-modal hidden" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title">
+      <div class="photo-modal-content">
+        <div class="photo-modal-header">
+          <h2 id="photo-modal-title">Fotos do Casal Standard</h2>
+          <button id="close-photo-modal" class="icon-button" type="button" aria-label="Fechar fotos">×</button>
+        </div>
+        <div class="photo-gallery">
+          <img src="assets/rooms/casal-standard/01.jpg" alt="Quarto Casal Standard com cama de casal, TV e janela" />
+          <img src="assets/rooms/casal-standard/02.jpg" alt="Cama do quarto Casal Standard com roupa de cama clara" />
+        </div>
+      </div>
+    </div>
+
+    <div id="date-picker" class="date-picker hidden" role="dialog" aria-label="Selecionar data">
+      <div class="date-picker-header">
+        <button id="prev-month" class="calendar-nav" type="button" aria-label="Mes anterior">‹</button>
+        <strong id="calendar-title"></strong>
+        <button id="next-month" class="calendar-nav" type="button" aria-label="Proximo mes">›</button>
+      </div>
+      <div class="date-weekdays" aria-hidden="true">
+        <span>D</span>
+        <span>S</span>
+        <span>T</span>
+        <span>Q</span>
+        <span>Q</span>
+        <span>S</span>
+        <span>S</span>
+      </div>
+      <div id="date-grid" class="date-grid"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
